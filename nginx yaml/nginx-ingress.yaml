@@ -1,0 +1,44 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: nginx-alb-ingress
+  namespace: default
+  annotations:
+    # Explicitly tells Kubernetes to use the AWS Load Balancer Controller
+    #kubernetes.io/ingress.class: alb
+    alb.ingress.kubernetes.io/load-balancer-name: my-app-nginx-alb
+    
+    # Options: 'internet-facing' (public) or 'internal' (private VPC)
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    
+    # Routing targets: 'instance' (routes to NodePort) or 'ip' (routes directly to Pod IPs via VPC CNI)
+    alb.ingress.kubernetes.io/target-type: instance
+    
+    # Optional: If you want to use HTTPS, uncomment these lines and supply your AWS ACM Certificate ARN
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS":443}]'
+    #alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:880247665350:certificate/8bef9c48-fe65-4ce1-bc42-ea10ec6c6887
+    alb.ingress.kubernetes.io/ssl-redirect: '443'
+    #external-dns.alpha.kubernetes.io/hostname: pathan.digistackitservices.online
+spec:
+  tls:
+  - hosts:
+    - kamal.digistackitservices.online
+  ingressClassName: alb
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: nginx-service
+                port:
+                  number: 80
+          - path: /hello
+            pathType: Prefix
+            backend:
+              service:
+                name: image-service
+                port:
+                  number: 80        
+          

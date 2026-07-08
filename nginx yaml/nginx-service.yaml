@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+  namespace: default
+spec:
+  # NodePort or ClusterIP can be used depending on your Ingress target-type.
+  # NodePort is safe and standard for Instance mode.
+  type: NodePort 
+  selector:
+    app: nginx
+  ports:
+    - protocol: TCP
+      port: 80         # Port exposed inside the cluster
+      targetPort: 80   # Port the NGINX container listens on
+      

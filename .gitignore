@@ -1,0 +1,85 @@
+#####################################
+# Terraform
+#####################################
+
+# Ignore Terraform working directories
+**/.terraform/
+
+# Terraform state files
+*.tfstate
+*.tfstate.*
+
+# Crash logs
+crash.log
+
+# Override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Variable files containing secrets
+*.tfvars
+*.tfvars.json
+
+# Terraform plan files
+*.tfplan
+
+# CLI configuration
+.terraformrc
+terraform.rc
+
+#####################################
+# IDE
+#####################################
+
+.vscode/
+.idea/
+
+#####################################
+# OS Files
+#####################################
+
+.DS_Store
+Thumbs.db
+
+#####################################
+# Logs
+#####################################
+
+*.log
+
+#####################################
+# Kubernetes Secrets
+#####################################
+
+**/*secret*.yaml
+**/*secret*.yml
+
+#####################################
+# Environment files
+#####################################
+
+.env
+.env.*
+
+#####################################
+# Python
+#####################################
+
+__pycache__/
+*.pyc
+
+#####################################
+# Node.js
+#####################################
+
+node_modules/
+
+#####################################
+# Archives
+#####################################
+
+*.zip
+*.tar
+*.gz

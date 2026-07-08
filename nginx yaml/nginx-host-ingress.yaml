@@ -1,0 +1,47 @@
+#apiVersion: networking.k8s.io/v1
+#kind: Ingress
+#metadata:
+  #name: host-based-ingress
+  #annotations:
+    # Use the AWS ALB Ingress Controller to create an AWS Application Load Balancer.
+    # If using another ingress controller, swap this annotation accordingly.
+    #kubernetes.io/ingress.class: alb
+    #alb.ingress.kubernetes.io/load-balancer-name: my-app-nginx-alb
+
+    # Publish the load balancer as internet-facing so it receives public traffic.
+    # Use 'internal' to keep the load balancer private inside the VPC.
+    #alb.ingress.kubernetes.io/scheme: internet-facing
+
+    # Choose the target type for ALB traffic.
+    # 'instance' routes to node ports, while 'ip' routes directly to pod IPs.
+    #alb.ingress.kubernetes.io/target-type: instance
+
+    # HTTPS configuration is optional. Uncomment and replace with your certificate ARN
+    # when you want the ALB to terminate TLS.
+    #alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS":443}]'
+    #alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:880247665350:certificate/8bef9c48-fe65-4ce1-bc42-ea10ec6c6887
+    #alb.ingress.kubernetes.io/ssl-redirect: '443'
+
+    # ExternalDNS will manage the DNS record for this host name.
+    #external-dns.alpha.kubernetes.io/hostname: pavan.digistackitservices.online
+#spec:
+  #ingressClassName: alb
+
+  # Default backend receives traffic when no host or path rule matches.
+  #defaultBackend:
+    #service:
+      #name: nginx-service
+      #port:
+        #number: 80
+
+  #rules:
+  #- host: akhil.digistackitservices.online
+    #http:
+      #paths:
+      #- path: /
+        #pathType: Prefix
+        #backend:
+          #service:
+            #name: hello-world-service
+            #port:
+              #number: 80
