@@ -1,0 +1,5 @@
+kubectl run mysql-client \
+  --rm -it \
+  --restart=Never \
+  --image=mysql:8.0 \
+  -- mysql -h mydb3.cgxikqy2i121.us-east-1.rds.amazonaws.com -P 3306 -u catalog -p
